@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AlgoViz - Zero-dependency algorithm visualizer and simulator">
+  <title>AlgoViz — Algorithm Playground</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">A</div>
+      <div>
+        <h1>AlgoViz</h1>
+        <p>Algorithm Playground</p>
+      </div>
+    </div>
+    <div class="badge">ZERO DEPENDENCIES</div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">OPEN / WILDCARD HACKATHON</p>
+        <h2>See algorithms <span>think.</span></h2>
+        <p class="hero-text">An interactive, browser-only visualizer for sorting, searching and graph traversal. No frameworks. No libraries. No server.</p>
+      </div>
+      <div class="hero-stats">
+        <div><strong id="stepCount">0</strong><small>steps</small></div>
+        <div><strong id="compareCount">0</strong><small>comparisons</small></div>
+        <div><strong id="swapCount">0</strong><small>swaps</small></div>
+      </div>
+    </section>
+
+    <section class="controls card">
+      <div class="control-row">
+        <label>
+          Algorithm
+          <select id="algorithm">
+            <optgroup label="Sorting">
+              <option value="bubble">Bubble Sort</option>
+              <option value="selection">Selection Sort</option>
+              <option value="insertion">Insertion Sort</option>
+            </optgroup>
+            <optgroup label="Searching">
+              <option value="linear">Linear Search</option>
+              <option value="binary">Binary Search</option>
+            </optgroup>
+            <optgroup label="Graph">
+              <option value="bfs">Breadth-First Search (BFS)</option>
+              <option value="dfs">Depth-First Search (DFS)</option>
+            </optgroup>
+          </select>
+        </label>
+
+        <label id="targetWrap">
+          Target
+          <input id="target" type="number" value="42" min="1" max="99">
+        </label>
+
+        <label>
+          Speed
+          <input id="speed" type="range" min="50" max="1000" value="350">
+          <span id="speedText">350 ms</span>
+        </label>
+
+        <div class="buttons">
+          <button id="randomBtn" class="secondary">↻ Randomize</button>
+          <button id="startBtn" class="primary">▶ Start</button>
+          <button id="pauseBtn" class="warning" disabled>Ⅱ Pause</button>
+          <button id="resetBtn" class="secondary">Reset</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <div class="visual-card card">
+        <div class="panel-head">
+          <div>
+            <h3 id="visualTitle">Array Visualizer</h3>
+            <p id="visualSubtitle">Watch each operation happen step by step.</p>
+          </div>
+          <span id="status" class="status idle">Ready</span>
+        </div>
+        <div id="visualizer" class="visualizer" aria-live="polite"></div>
+        <div id="graphLegend" class="legend hidden">
+          <span><i class="dot current"></i>Current</span>
+          <span><i class="dot queued"></i>Queued</span>
+          <span><i class="dot visited"></i>Visited</span>
+          <span><i class="dot target-dot"></i>Target</span>
+        </div>
+      </div>
+
+      <aside class="side-card card">
+        <h3>Algorithm Info</h3>
+        <div class="info-box">
+          <strong id="infoName">Bubble Sort</strong>
+          <p id="infoDescription">Repeatedly compares adjacent values and swaps them when they are in the wrong order.</p>
+        </div>
+        <div class="complexity">
+          <div><span>Best</span><strong id="best">O(n)</strong></div>
+          <div><span>Average</span><strong id="average">O(n²)</strong></div>
+          <div><span>Worst</span><strong id="worst">O(n²)</strong></div>
+          <div><span>Space</span><strong id="space">O(1)</strong></div>
+        </div>
+        <div class="current-action">
+          <span>Current action</span>
+          <p id="action">Press Start to begin.</p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="card explanation">
+      <div>
+        <p class="eyebrow">LIVE EXPLANATION</p>
+        <h3>What is happening?</h3>
+      </div>
+      <p id="explanationText">Choose an algorithm and press Start. AlgoViz generates its own operation sequence and animates it in the browser.</p>
+    </section>
+
+    <section class="card wildcard">
+      <div>
+        <p class="eyebrow">WHY WILDCARD?</p>
+        <h3>Visualizer + Simulator + Interpreter-style Playground</h3>
+        <p>AlgoViz turns abstract algorithms into an interactive simulation. The browser executes a dependency-free JavaScript engine, while the UI exposes each logical operation as a visible step.</p>
+      </div>
+      <div class="principles">
+        <span>HTML</span><span>CSS</span><span>JavaScript</span><span>No CDN</span><span>No npm</span><span>Offline-ready</span>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>AlgoViz • Built with platform-native Web APIs only • Hackathon demo</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
